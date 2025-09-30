@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик задач</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📝 Планировщик задач</h1>
+            <p>Простое управление вашими задачами</p>
+        </header>
+
+        <div class="app">
+            <!-- Левая панель - форма добавления -->
+            <div class="panel task-form-panel">
+                <h2>➕ Новая задача</h2>
+                <form class="task-form" id="taskForm">
+                    <div class="form-group">
+                        <label>Название задачи:</label>
+                        <input type="text" id="taskTitle" placeholder="Что нужно сделать?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Описание:</label>
+                        <textarea id="taskDescription" placeholder="Подробности..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Приоритет:</label>
+                        <select id="taskPriority">
+                            <option value="low">🟢 Низкий</option>
+                            <option value="medium">🟡 Средний</option>
+                            <option value="high">🔴 Высокий</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Дедлайн:</label>
+                        <input type="date" id="taskDueDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Теги (через запятую):</label>
+                        <input type="text" id="taskTags" placeholder="работа, срочно, проект">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Добавить задачу</button>
+                </form>
+
+                <!-- Простой AI-помощник -->
+                <div class="ai-helper">
+                    <h3>🤖 AI-помощник</h3>
+                    <button class="btn-secondary" onclick="prioritizeTasks()">
+                        Авто-приоритизация
+                    </button>
+                    <button class="btn-secondary" onclick="generateDailyPlan()">
+                        План на день
+                    </button>
+                </div>
+            </div>
+
+            <!-- Центральная панель - список задач -->
+            <div class="panel tasks-panel">
+                <div class="panel-header">
+                    <h2>📋 Мои задачи</h2>
+                    <div class="filters">
+                        <select id="filterPriority" onchange="filterTasks()">
+                            <option value="all">Все приоритеты</option>
+                            <option value="high">Высокий</option>
+                            <option value="medium">Средний</option>
+                            <option value="low">Низкий</option>
+                        </select>
+                        <input type="text" id="searchTasks" placeholder="Поиск..." onkeyup="filterTasks()">
+                    </div>
+                </div>
+                
+                <div class="tasks-list" id="tasksList">
+                    <!-- Задачи будут здесь -->
+                </div>
+            </div>
+
+            <!-- Правая панель - календарь и статистика -->
+            <div class="panel calendar-panel">
+                <h2>📅 Календарь</h2>
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <button onclick="changeMonth(-1)">←</button>
+                        <span id="currentMonth"></span>
+                        <button onclick="changeMonth(1)">→</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Календарь будет здесь -->
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <h3>📊 Статистика</h3>
+                    <div class="stat-item">
+                        <span>Всего задач:</span>
+                        <span id="totalTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Выполнено:</span>
+                        <span id="completedTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>В процессе:</span>
+                        <span id="inProgressTasks">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
